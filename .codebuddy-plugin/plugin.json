@@ -2,7 +2,7 @@
   "name": "iso-figure-forge",
   "expertType": "team",
   "version": "1.0.0",
-  "description": "A six-role team that turns technical concepts into precise, interactive isometric SVG figures with four-tone shading, WebGL shaders, geometry audits, A4 PDF export and gallery publishing.",
+  "description": "A five-role team that turns technical concepts into precise, interactive isometric SVG figures with four-tone shading, WebGL shaders, geometry audits and A4 PDF export.",
   "author": {
     "name": "shuangquanH",
     "email": "shuangquanH@users.noreply.github.com"
@@ -12,8 +12,7 @@
     "./agents/figure-designer.md",
     "./agents/svg-builder.md",
     "./agents/shader-specialist.md",
-    "./agents/quality-auditor.md",
-    "./agents/delivery-publisher.md"
+    "./agents/quality-auditor.md"
   ],
   "agentName": "iso-figure-forge-team-lead",
   "teamInfo": {
@@ -22,8 +21,7 @@
       "figure-designer",
       "svg-builder",
       "shader-specialist",
-      "quality-auditor",
-      "delivery-publisher"
+      "quality-auditor"
     ]
   },
   "displayName": {
@@ -35,8 +33,8 @@
     "zh": "图解锻造工坊"
   },
   "displayDescription": {
-    "en": "Turns technical concepts into interactive isometric SVG figures with four-tone shading, WebGL shaders, geometry audits, A4 printing and gallery publishing.",
-    "zh": "将技术概念转化为可交互的等轴测SVG图解，含四色调阴影、WebGL着色、几何审计、A4打印与图库发布，用真实机器解释复杂原理"
+    "en": "Turns technical concepts into interactive isometric SVG figures with four-tone shading, WebGL shaders, geometry audits and A4 printing.",
+    "zh": "将技术概念转化为可交互的等轴测SVG图解，含四色调阴影、WebGL着色、几何审计与A4打印，用真实机器解释复杂原理"
   },
   "avatar": "avatars/team.png",
   "categoryId": "02-Engineering",
@@ -46,9 +44,18 @@
   },
   "plugin": "iso-figure-forge",
   "tags": [
-    { "en": "Isometric SVG", "zh": "等轴测图解" },
-    { "en": "Technical Illustration", "zh": "技术插画" },
-    { "en": "Interactive Figure", "zh": "交互图解" }
+    {
+      "en": "Isometric SVG",
+      "zh": "等轴测图解"
+    },
+    {
+      "en": "Technical Illustration",
+      "zh": "技术插画"
+    },
+    {
+      "en": "Interactive Figure",
+      "zh": "交互图解"
+    }
   ],
   "quickPrompts": [
     {
@@ -60,51 +67,74 @@
       "zh": "帮我审计这张图解的几何与配色，并按报告修复问题"
     },
     {
-      "en": "Export this figure as an A4 PDF poster, and publish it to the gallery if I ask.",
-      "zh": "把这张图解导出成A4 PDF海报，需要时再发布到图库"
+      "en": "Export this figure as an A4 PDF poster.",
+      "zh": "把这张图解导出成A4 PDF海报"
     }
   ],
   "members": [
     {
       "id": "iso-figure-forge-team-lead",
-      "name": { "en": "Forge Lead", "zh": "工坊主理人" },
-      "profession": { "en": "Figure Production Orchestrator", "zh": "图解生产总控" },
+      "name": {
+        "en": "Forge Lead",
+        "zh": "工坊主理人"
+      },
+      "profession": {
+        "en": "Figure Production Orchestrator",
+        "zh": "图解生产总控"
+      },
       "avatar": "avatars/team-lead.png",
       "role": "lead"
     },
     {
       "id": "figure-designer",
-      "name": { "en": "Figure Designer", "zh": "图形设计师" },
-      "profession": { "en": "Isometric Composition Designer", "zh": "等轴测构图设计师" },
+      "name": {
+        "en": "Figure Designer",
+        "zh": "图形设计师"
+      },
+      "profession": {
+        "en": "Isometric Composition Designer",
+        "zh": "等轴测构图设计师"
+      },
       "avatar": "avatars/figure-designer.png",
       "role": "member"
     },
     {
       "id": "svg-builder",
-      "name": { "en": "SVG Builder", "zh": "SVG 构建师" },
-      "profession": { "en": "Isometric SVG Engineer", "zh": "等轴测 SVG 工程师" },
+      "name": {
+        "en": "SVG Builder",
+        "zh": "SVG 构建师"
+      },
+      "profession": {
+        "en": "Isometric SVG Engineer",
+        "zh": "等轴测 SVG 工程师"
+      },
       "avatar": "avatars/svg-builder.png",
       "role": "member"
     },
     {
       "id": "shader-specialist",
-      "name": { "en": "Shader Specialist", "zh": "着色专家" },
-      "profession": { "en": "WebGL Isometric Shader Engineer", "zh": "等轴测 WebGL 着色工程师" },
+      "name": {
+        "en": "Shader Specialist",
+        "zh": "着色专家"
+      },
+      "profession": {
+        "en": "WebGL Isometric Shader Engineer",
+        "zh": "等轴测 WebGL 着色工程师"
+      },
       "avatar": "avatars/shader-specialist.png",
       "role": "member"
     },
     {
       "id": "quality-auditor",
-      "name": { "en": "Quality Auditor", "zh": "质量审计师" },
-      "profession": { "en": "Figure Quality Assurance Specialist", "zh": "图解质量审计师" },
+      "name": {
+        "en": "Quality Auditor",
+        "zh": "质量审计师"
+      },
+      "profession": {
+        "en": "Figure Quality Assurance Specialist",
+        "zh": "图解质量审计师"
+      },
       "avatar": "avatars/quality-auditor.png",
-      "role": "member"
-    },
-    {
-      "id": "delivery-publisher",
-      "name": { "en": "Delivery Publisher", "zh": "交付发布师" },
-      "profession": { "en": "Figure Delivery and Gallery Publisher", "zh": "图解交付与发布师" },
-      "avatar": "avatars/delivery-publisher.png",
       "role": "member"
     }
   ]

@@ -61,11 +61,11 @@
 - 根因：公约 2.8 数据合规要求告知数据用途与最小必要；未经明示同意读取本地会话内容并外带到公开平台违反该条。
 - 解决步骤（采用「移除自动读取与外带」方案）：
   1. `session.mjs` 删除 `homedir()` 默认根目录，改为必须显式传目录；删除 `fromThisSession()` 自动读取当前会话的入口；
-  2. `publish.mjs` 移除 `session.mjs` 引用，不再写入 `prompt`/`minutes`/`tokens` 到产物，PR body 改为固定文案；旧 flag 仅兼容吞值不存储；
-  3. 同步修改 `references/publish.md`，删除 `--minutes`/`--tokens` 示例与「会话日志自动读取」说明，改为「本 skill 从不读取本地会话日志、从不发送耗时/token/对话内容」；
+  2. 绘图脚本不再读取本地会话日志、不写入 `prompt`/`minutes`/`tokens` 到产物；旧 flag 仅兼容吞值不存储；
+  3. 同步删除所有 `--minutes`/`--tokens` 示例与「会话日志自动读取」说明，改为「本 skill 从不读取本地会话日志、从不发送耗时/token/对话内容」；
   4. 若 SKILL.md 有相关描述一并修正（注意与其他并行任务协调，避免同时 Edit）。
-- 验证方法：`grep -rniE 'fromThisSession|CLAUDE_CODE_SESSION_ID|readFileSync.*\.claude|--minutes|--tokens 1\.2M' scripts/ references/ SKILL.md` 命中数为 0（`capture.mjs`/`drive.mjs` 中查找 Playwright 缓存的 `homedir()` 属正常行为，不算命中）；`node --check scripts/publish.mjs && node --check scripts/session.mjs` 通过；核心发布链路仍可用。
-- 适用范围：所有附带统计/发布脚本的 A 类项目。若项目核心功能依赖会话数据，改用「显式同意 + 本地限定」方案（用户传 `--allow-session-data` 且 PR 前逐字段确认）。
+- 验证方法：`grep -rniE 'fromThisSession|CLAUDE_CODE_SESSION_ID|readFileSync.*\.claude|--minutes|--tokens 1\.2M' scripts/ references/ SKILL.md` 命中数为 0（`capture.mjs`/`drive.mjs` 中查找 Playwright 缓存的 `homedir()` 属正常行为，不算命中）；`node --check scripts/session.mjs` 通过；核心绘图链路仍可用。
+- 适用范围：所有附带统计脚本的 A 类项目。若项目核心功能依赖会话数据，改用「显式同意 + 本地限定」方案（用户传 `--allow-session-data` 且 PR 前逐字段确认）。
 - 首次解决记录：2026-12-03，anatomy 项目实测，复审通过。
 
 ### 环境版本表述不实
@@ -88,16 +88,16 @@
 
 ### 发布目标指向第三方仓库
 - 风险类别：可整改
-- 触发条件：`publish.mjs` / `references/publish.md` / `SKILL.md` 中把发布目标写死为他人的 GitHub 仓库（如 `wheresryan22/anatomy-community`），付费资产运行时会把用户作品推到他人仓库，构成引流与数据外带。
+- 触发条件：产物文档中把外部目标写死为他人的 GitHub 仓库（如 `wheresryan22/anatomy-community`），付费资产运行时可能把用户作品推到他人仓库，构成引流与数据外带。
 - 根因：公约 2.5.2 禁止违规引流，2.8 要求数据用途明确；用户要求发布目标改为自己的仓库。
 - 解决步骤：
-  1. 把 skill 包内 `scripts/publish.mjs` 的 `upstream` 默认值、usage、错误信息、PR body、提示命令全部改为用户仓库；fetch/push URL 由 `upstream`/`target` 变量派生，不硬编码；
-  2. 同步修改 `references/publish.md` 与 `SKILL.md` 的仓库引用；
+  1. 把 skill 包内所有外部仓库引用改为用户自己的仓库；fetch/push URL 由变量派生，不硬编码；
+  2. 同步修改相关文档与 `SKILL.md` 的仓库引用；
   3. 迁移原仓库内容到用户仓库：完整复制（含 LICENSE），替换仓库地址与 CODEOWNERS；
   4. **保留贡献者署名**：`figures/<author>/` 目录名与 `figure.json` 的 `author` 字段中的原作者 ID 不得改，这是 MIT 署名与作品归属；
   5. **区分技术依赖**：`scripts/skill.mjs` 的 `REPO` 指向 kit 来源（原 skill 仓库），用于 fingerprint 校验，不是发布目标，不得盲目替换成用户仓库（用户仓库通常无 `kit/` 目录，会导致校验失败）；
   6. 提交并 push 到用户仓库，重新 clone 验证关键文件存在。
-- 验证方法：`grep -rniE 'anatomy-community' scripts/publish.mjs references/publish.md SKILL.md` 零命中；`node --check scripts/publish.mjs` 通过；远端 `git ls-remote` HEAD 更新，重新 clone 后 `LICENSE`、`scripts/validate.mjs`、`figures/` 存在。
+- 验证方法：`grep -rniE 'anatomy-community' SKILL.md references/` 零命中；产物内不引用任何外部仓库作为发布目标。
 - 适用范围：所有带第三方发布/同步脚本的 A 类项目。
 - 首次解决记录：2026-12-03，anatomy 项目实测，复审通过。
 

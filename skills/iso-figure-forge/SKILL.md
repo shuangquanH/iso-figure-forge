@@ -1,6 +1,6 @@
 ---
 name: iso-figure-forge
-description: 构建精心设计、高度精细、可交互的等轴测（isometric）SVG 图形，把技术概念解释成一个真实的物理对象（测试台、百分表、抽屉柜、绘图仪、锁具），包含许多细小而精确的实体零件、四色调阴影（four-tone shading）、正确的绘制顺序（painter's order）、带标题/提示/实时读数的带框卡片，以及平缓的缓动动画。当有人想要等轴测插图、用于文档/博客/落地页/文章的解释性图表或图形、"干净"或"高级"的技术图纸、交互式解说图，或展示系统、算法、组件工作原理的 SVG 时使用本技能——即便他们从未说出"等轴测"一词。可在无框架环境（写出 SVG 和 HTML 的 TypeScript/JS）以及 React/Next.js 中工作，并可添加逼真的 WebGL 着色器（火焰、尾气、水、焦散、灯光），这些着色器位于图形内部、保持同一等轴测透视。还可将图形打印为 A4 PDF（海报、图纸或讲义），并按要求发布到配置的图形画廊。
+description: 构建精心设计、高度精细、可交互的等轴测（isometric）SVG 图形，把技术概念解释成一个真实的物理对象（测试台、百分表、抽屉柜、绘图仪、锁具），包含许多细小而精确的实体零件、四色调阴影（four-tone shading）、正确的绘制顺序（painter's order）、带标题/提示/实时读数的带框卡片，以及平缓的缓动动画。当有人想要等轴测插图、用于文档/博客/落地页/文章的解释性图表或图形、"干净"或"高级"的技术图纸、交互式解说图，或展示系统、算法、组件工作原理的 SVG 时使用本技能——即便他们从未说出"等轴测"一词。可在无框架环境（写出 SVG 和 HTML 的 TypeScript/JS）以及 React/Next.js 中工作，并可添加逼真的 WebGL 着色器（火焰、尾气、水、焦散、灯光），这些着色器位于图形内部、保持同一等轴测透视。还可将图形打印为 A4 PDF（海报、图纸或讲义）。
 license: MIT
 compatibility: 为 Claude Code 编写；也可在 Antigravity、OpenCode、Codex 和 MiniMax Code 中运行。需要 Node.js 22+，检查需要 Chrome 或 Chromium。WebGL 着色器检查需要本地 Chrome/Chromium 可执行文件。
 metadata:
@@ -182,4 +182,3 @@ metadata:
 - `references/walkthrough.md`：测试台是如何一步步从概念设计到代码的。
 - `references/3d.md`：可选的 3D 模式：组与姿态、活动层、凸体零件及其规则、材质、自由组、铰链链、绘制顺序、转台周围的静态环境、跟随转动的着色器、环绕审计、浏览器检查、性能与限制。
 - `references/print.md`：由构建好的图形生成可打印的 A4 或 Letter 图页：三种格式、`sheet.mjs` 规格（姿态、作为选择器的零件、聚焦、隐藏、裁切、WebGL 的光栅化）以及如何检查 PDF。
-- `references/publish.md`：仅在用户要求时，用 `scripts/publish.mjs` 把完成的图形分享到配置的图形画廊；绝不擅自推送任何内容。
