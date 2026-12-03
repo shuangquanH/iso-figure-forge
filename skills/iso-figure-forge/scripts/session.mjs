@@ -73,9 +73,8 @@ export function measure(files, { prompt = "" } = {}) {
     asks.find((entry) => /\/iso-figure-forge\b|\biso-figure-forge\b/i.test(textOf(entry))) ??
     mainEntries[0];
   if (!start) return null;
-  const end = asks.find((entry) => entry.timestamp > start.timestamp && /\bpublish\b/i.test(textOf(entry)) && /\b(community|gallery)\b/i.test(textOf(entry)));
   const from = start.timestamp;
-  const to = end?.timestamp ?? "￿";
+  const to = "￿";
   const inWindow = (entry) => entry.timestamp >= from && entry.timestamp < to;
 
   const all = [...mainEntries, ...side.flatMap(entriesOf)].filter(inWindow);
@@ -93,7 +92,7 @@ export function measure(files, { prompt = "" } = {}) {
   }
   const tokens = [...perMessage.values()].reduce((sum, spent) => sum + spent, 0);
   if (!tokens) return null;
-  const last = end?.timestamp ?? (times.length ? new Date(times.at(-1)).toISOString() : from);
+  const last = times.length ? new Date(times.at(-1)).toISOString() : from;
   return { minutes: Math.max(1, Math.round(active / 60000)), tokens, from, to: last };
 }
 
