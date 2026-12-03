@@ -1,7 +1,7 @@
 {
   "name": "iso-figure-forge",
   "expertType": "team",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A five-role team that turns technical concepts into precise, interactive isometric SVG figures with four-tone shading, WebGL shaders, geometry audits and A4 PDF export.",
   "author": {
     "name": "shuangquanH",
